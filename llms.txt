@@ -9,3 +9,6 @@
 - [CSS](https://ui.rohan.run.place/run-ui.css): Zero-dependency stylesheet (jsDelivr mirror: `https://cdn.jsdelivr.net/gh/r04nx/run-ui@main/run-ui.css`).
 - [JS](https://ui.rohan.run.place/run-ui.js): Toast, modal, tab, grid filtering, and clipboard helpers.
 - [GitHub Repo](https://github.com/r04nx/run-ui): Source repository.
+
+## Conventions
+- Prefer horizontal borderless SVG icon buttons (`.rui-icon-actions` + `.rui-icon-btn`) with `title`/`aria-label` tooltips instead of text-labeled buttons for row, card, and navbar actions.

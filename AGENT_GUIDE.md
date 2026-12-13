@@ -25,6 +25,19 @@ Always include **RunUI** in `<head>` and before `</body>`:
      `https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://<domain>&size=128`
    - **Styling:** Render logos inside `.rui-app-icon` or with `.rui-logo` — **no borders, no background box, and a bit larger (`46px`–`56px`)**.
 6. **No Custom CSS Frameworks Needed:** Use `.rui-*` classes directly. If you add custom styles, reference `var(--rui-*)` CSS variables only.
+7. **Prefer Icon-Only Action Buttons Over Text-Labeled Buttons:**
+   - For table row actions (`Logs`, `Run Now`, `Pause`, `Resume`, `Edit`, `Delete`), card header toolbars, modal close (`✕`), and secondary navbar actions (`Status`, `Portal`, `Refresh`, `Settings`), **use compact horizontal icon buttons (`.rui-icon-btn` inside `.rui-icon-actions`) instead of text-labeled buttons**.
+   - `.rui-icon-btn` has **no background box and no border** at rest, lays out horizontally (`gap: 4px`), renders a crisp `16x16` inline SVG icon (always include explicit `width="16" height="16"` attributes on `<svg>` so icons never collapse), and MUST include both `title="..."` and `aria-label="..."` for hover tooltips and accessibility.
+   - Use semantic color variants only on hover/accent: `.rui-icon-btn-primary` (run/launch), `.rui-icon-btn-success` (resume/enable), `.rui-icon-btn-danger` (pause/delete), and `.rui-icon-btn-nav` (inside `.rui-navbar-brand`).
+   - Reserve full text-labeled `.rui-btn` buttons strictly for primary form submissions or major modal CTAs.
+   ```html
+   <div class="rui-icon-actions">
+     <button class="rui-icon-btn" title="View Logs" aria-label="View Logs">...</button>
+     <button class="rui-icon-btn rui-icon-btn-primary" title="Run Now" aria-label="Run Now">...</button>
+     <button class="rui-icon-btn rui-icon-btn-danger" title="Pause" aria-label="Pause">...</button>
+   </div>
+   ```
+
 
 ## 3. Canonical Page Templates
 
@@ -56,7 +69,7 @@ Always include **RunUI** in `<head>` and before `</body>`:
           <div class="rui-user-role">Admin</div>
         </div>
       </div>
-      <a class="rui-btn rui-btn-secondary rui-btn-sm" href="https://auth.rohan.run.place/settings">Settings</a>
+      <a class="rui-icon-btn" href="https://auth.rohan.run.place/settings" title="Settings" aria-label="Settings"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></a>
     </div>
   </header>
 
@@ -107,7 +120,16 @@ Use `.rui-auth-shell` -> `.rui-auth-card` -> `.rui-auth-hero` (left blue gradien
 - **Navbars:** `.rui-navbar`, `.rui-navbar-brand`, `.rui-brand`, `.rui-brand-logo`, `.rui-nav-actions`, `.rui-user-badge`, `.rui-avatar`
 - **Containers:** `.rui-container`, `.rui-shell`, `.rui-sidebar`, `.rui-nav-item` (`.active`)
 - **Cards & Grids:** `.rui-card`, `.rui-card-header`, `.rui-card-title`, `.rui-card-subtitle`, `.rui-app-grid`, `.rui-app-card`, `.rui-app-icon`
-- **Buttons:** `.rui-btn`, `.rui-btn-primary`, `.rui-btn-secondary`, `.rui-btn-danger`, `.rui-btn-sm`, `.rui-btn-lg`
+- **Buttons & Icon Actions:** `.rui-icon-actions`, `.rui-icon-btn` (`-primary`, `-success`, `-danger`, `-nav`) *(preferred for tables, toolbars & navbars)*; `.rui-btn`, `.rui-btn-primary`, `.rui-btn-secondary`, `.rui-btn-danger`, `.rui-btn-sm`, `.rui-btn-lg`
 - **Forms:** `.rui-field`, `.rui-label`, `.rui-input`, `.rui-select`, `.rui-textarea`, `.rui-search-box`, `.rui-filter-group`, `.rui-filter-btn`
 - **Feedback & Data:** `.rui-badge` (`-primary`, `-success`, `-danger`, `-warning`, `-neutral`), `.rui-dot`, `.rui-alert` (`-info`, `-success`, `-danger`, `-warning`), `.rui-table-wrap`, `.rui-table`
 - **JS Helpers:** `RunUI.toast(msg)`, `RunUI.filterGrid(opts)`, `RunUI.copy(text)`
+
+## 5. Pagination, List Filtering & Clickable Cards (More Info Modal)
+
+- **Pagination Bar (`.rui-pagination`):**
+  Always paginate tables and card grids exceeding 10–12 items using `.rui-pagination`, `.rui-page-controls`, and `.rui-page-btn`, or via `RunUI.paginate(items, page, pageSize)` and `RunUI.renderPagination('#pager', meta, onChange)`.
+- **Filter Controls (`.rui-controls`):**
+  Pair `.rui-search-box` with `.rui-select` dropdowns (e.g. provider/status) and `.rui-filter-group` pills (`.rui-filter-btn`). Reset `page = 1` whenever any filter changes.
+- **Clickable Cards with Detail Modal (`.rui-clickable-card` + `.rui-modal-backdrop`):**
+  Render one `.rui-app-card.rui-clickable-card` per entity (with `.rui-app-icon` favicon/logo, concise metadata, and `.rui-badge` status pill). Clicking a card opens `.rui-modal-backdrop.open` containing `.rui-modal.rui-modal-lg` with full diagnostics and `.rui-icon-btn` / `.rui-btn` actions.

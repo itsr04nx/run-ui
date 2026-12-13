@@ -85,5 +85,55 @@
     toast('Copied to clipboard');
   }
 
-  global.RunUI = { toast, filterGrid, openModal, closeModal, initTabs, copy };
+  function paginate(items, page, pageSize) {
+    const total = items.length;
+    const totalPages = Math.max(1, Math.ceil(total / pageSize));
+    const current = Math.min(Math.max(1, page || 1), totalPages);
+    const start = (current - 1) * pageSize;
+    return {
+      items: items.slice(start, start + pageSize),
+      page: current,
+      pageSize,
+      total,
+      totalPages,
+      startIndex: total === 0 ? 0 : start + 1,
+      endIndex: Math.min(start + pageSize, total),
+    };
+  }
+
+  function renderPagination(containerSelector, meta, onPageChange) {
+    const el = typeof containerSelector === 'string' ? document.querySelector(containerSelector) : containerSelector;
+    if (!el) return;
+    const pages = [];
+    const maxBtns = 5;
+    let s = Math.max(1, meta.page - 2);
+    let e = Math.min(meta.totalPages, s + maxBtns - 1);
+    s = Math.max(1, e - maxBtns + 1);
+    for (let i = s; i <= e; i++) pages.push(i);
+
+    el.innerHTML = '';
+    const info = document.createElement('div');
+    info.textContent = meta.total === 0
+      ? 'Showing 0 items'
+      : `Showing ${meta.startIndex}-${meta.endIndex} of ${meta.total}`;
+    const ctrls = document.createElement('div');
+    ctrls.className = 'rui-page-controls';
+
+    const mkBtn = (label, p, disabled, active) => {
+      const b = document.createElement('button');
+      b.className = 'rui-page-btn' + (active ? ' active' : '');
+      b.textContent = label;
+      b.disabled = disabled;
+      b.onclick = () => onPageChange(p);
+      return b;
+    };
+    ctrls.appendChild(mkBtn('Prev', meta.page - 1, meta.page <= 1, false));
+    pages.forEach(p => ctrls.appendChild(mkBtn(String(p), p, false, p === meta.page)));
+    ctrls.appendChild(mkBtn('Next', meta.page + 1, meta.page >= meta.totalPages, false));
+
+    el.appendChild(info);
+    el.appendChild(ctrls);
+  }
+
+  global.RunUI = { toast, filterGrid, openModal, closeModal, initTabs, copy, paginate, renderPagination };
 })(window);

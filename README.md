@@ -19,3 +19,6 @@
 ## Prompting an AI Agent
 
 > "Build the UI using **RunUI** (`https://ui.rohan.run.place/AGENT_GUIDE.md`). Include `https://ui.rohan.run.place/run-ui.css` and `https://ui.rohan.run.place/run-ui.js`, and strictly follow the `rui-*` components and `--rui-*` light royal-blue design tokens."
+
+## Design Principle: Icon-First Actions
+Prefer horizontal borderless icon buttons (`.rui-icon-actions` + `.rui-icon-btn`) with `title` / `aria-label` tooltips instead of text-labeled buttons in table rows, toolbars, modal headers, and navbars.

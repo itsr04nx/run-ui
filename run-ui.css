@@ -438,6 +438,64 @@ code, pre, .rui-mono { font-family: var(--rui-font-mono); }
 .rui-btn-sm { padding: 6px 12px; font-size: 0.775rem; }
 .rui-btn-lg { padding: 11px 20px; font-size: 0.925rem; }
 
+/* Icon-Only Action Buttons (preferred over text-labeled buttons in tables, cards & toolbars) */
+.rui-icon-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+
+.rui-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: var(--rui-radius);
+  color: var(--rui-muted);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.rui-icon-btn:hover {
+  background-color: var(--rui-surface-subtle);
+  color: var(--rui-text);
+}
+
+.rui-icon-btn:focus-visible {
+  outline: 2px solid var(--rui-primary);
+  outline-offset: 1px;
+}
+
+.rui-icon-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.rui-icon-btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.rui-icon-btn-primary { color: var(--rui-primary); }
+.rui-icon-btn-primary:hover { background-color: var(--rui-primary-soft); color: var(--rui-primary-hover); }
+
+.rui-icon-btn-success { color: var(--rui-success); }
+.rui-icon-btn-success:hover { background-color: var(--rui-success-bg); color: #15803d; }
+
+.rui-icon-btn-danger { color: var(--rui-danger); }
+.rui-icon-btn-danger:hover { background-color: var(--rui-danger-bg); color: #b91c1c; }
+
+.rui-icon-btn-nav { color: rgba(255, 255, 255, 0.88); }
+.rui-icon-btn-nav:hover { background-color: rgba(255, 255, 255, 0.16); color: #ffffff; }
+
+
 /* ==========================================================================
    Forms, Inputs & Search Controls
    ========================================================================== */
@@ -855,3 +913,59 @@ code, pre, .rui-mono { font-family: var(--rui-font-mono); }
 @media (max-width: 860px) {
   .rui-grid-2, .rui-grid-3 { grid-template-columns: 1fr; }
 }
+
+/* Pagination & Clickable Cards */
+.rui-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rui-border);
+  font-size: 0.8rem;
+  color: var(--rui-text-muted);
+}
+.rui-page-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rui-page-btn {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--rui-border);
+  border-radius: var(--rui-radius);
+  background: var(--rui-surface);
+  color: var(--rui-text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.rui-page-btn:hover:not(:disabled) {
+  border-color: var(--rui-primary);
+  color: var(--rui-primary);
+  background: var(--rui-primary-soft);
+}
+.rui-page-btn.active {
+  background: var(--rui-primary);
+  border-color: var(--rui-primary);
+  color: #ffffff;
+}
+.rui-page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.rui-clickable-card {
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  font-family: inherit;
+}
+.rui-modal-lg { max-width: 640px; }
