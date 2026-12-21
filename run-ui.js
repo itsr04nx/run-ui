@@ -192,12 +192,30 @@
   }
 
 
+  function _readThemeCookie() {
+    try {
+      const m = document.cookie.match(/(?:^|;\s*)rui_theme=(dark|light)(?:;|$)/);
+      return m ? m[1] : null;
+    } catch (_) { return null; }
+  }
+
+  function _writeThemeCookie(theme) {
+    try {
+      const host = (location && location.hostname) || '';
+      const dom = host.endsWith('.rohan.run.place') || host === 'rohan.run.place' ? '; Domain=.rohan.run.place' : '';
+      const sec = (location && location.protocol === 'https:') ? '; Secure' : '';
+      document.cookie = `rui_theme=${theme}; Path=/; Max-Age=31536000; SameSite=Lax${dom}${sec}`;
+    } catch (_) {}
+  }
+
   function getTheme() {
     try {
-      const attr = document.documentElement.getAttribute('data-theme');
-      if (attr === 'dark' || attr === 'light') return attr;
+      const ck = _readThemeCookie();
+      if (ck === 'dark' || ck === 'light') return ck;
       const saved = localStorage.getItem('rui-theme');
       if (saved === 'dark' || saved === 'light') return saved;
+      const attr = document.documentElement.getAttribute('data-theme');
+      if (attr === 'dark' || attr === 'light') return attr;
       return (global.matchMedia && global.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
     } catch (_) {
       return 'light';
@@ -208,7 +226,7 @@
     const isDark = theme === 'dark';
     document.querySelectorAll('[data-rui-theme-toggle]').forEach((btn) => {
       btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-      btn.setAttribute('title', isDark ? 'Switch to Light theme' : 'Switch to Matte Black (Space Dark) theme');
+      btn.setAttribute('title', isDark ? 'Switch to Light theme (all apps)' : 'Switch to Matte Black theme (all apps)');
       const icon = btn.querySelector('[data-rui-theme-icon]');
       const lbl = btn.querySelector('[data-rui-theme-label]');
       if (icon) {
@@ -220,11 +238,32 @@
     });
   }
 
+  function _autoMountThemeToggle() {
+    if (typeof document === 'undefined' || !document.body) return;
+    if (document.querySelector('[data-rui-theme-toggle], #theme-toggle, #themeBtn')) return;
+    if (typeof global.toggleTheme === 'function') return;
+    try { if (global.self !== global.top) return; } catch (_) { return; }
+
+    const slot = document.querySelector('.rui-nav-actions, .nav-right, .rui-navbar > div:last-child');
+    if (!slot) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'rui-theme-toggle';
+    btn.setAttribute('data-rui-theme-toggle', '');
+    btn.setAttribute('aria-label', 'Toggle Light / Matte Black theme');
+    btn.innerHTML = '<svg data-rui-theme-icon width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"></svg><span data-rui-theme-label>Dark</span>';
+    const badge = slot.querySelector('.rui-user-badge');
+    if (badge) slot.insertBefore(btn, badge);
+    else slot.appendChild(btn);
+  }
+
   function setTheme(theme) {
     const next = theme === 'dark' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', next);
     try { localStorage.setItem('rui-theme', next); } catch (_) {}
+    _writeThemeCookie(next);
     _syncThemeButtons(next);
+    try { global.dispatchEvent(new CustomEvent('rui-theme-change', { detail: { theme: next } })); } catch (_) {}
     return next;
   }
 
@@ -233,14 +272,21 @@
   }
 
   function initTheme() {
-    const t = setTheme(getTheme());
+    const t = getTheme();
+    document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('rui-theme', t); } catch (_) {}
+    _autoMountThemeToggle();
     document.querySelectorAll('[data-rui-theme-toggle]').forEach((btn) => {
       if (btn.__ruiThemeWired) return;
       btn.__ruiThemeWired = true;
       btn.addEventListener('click', toggleTheme);
     });
+    _syncThemeButtons(t);
     return t;
   }
+
+  // Apply immediately before DOMContentLoaded to minimize flash
+  try { document.documentElement.setAttribute('data-theme', getTheme()); } catch (_) {}
 
   if (typeof document !== 'undefined') {
     const onReady = () => { initTheme(); hydrateUserBadges(); };

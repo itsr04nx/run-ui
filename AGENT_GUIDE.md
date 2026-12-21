@@ -212,3 +212,13 @@ For directory, registry, and ops dashboards (like `goto.rohan.run.place`, `db.ro
 - **Unified toolbar**: combine search (`/` shortcut), category filter pills, live count, and quick tools (e.g. DNS lookup) into a single compact row above the table.
 - **Compact rows (`.rui-table-compact`)**: `6px 12px` cell padding, monospace IDs/URLs truncated with `title` tooltips, single-line rows so **15–20+ records** are visible without scrolling.
 - **Icon-first row actions**: borderless SVG icon buttons with `title`/`aria-label` tooltips and inline state feedback (e.g., checkmark on copy, toast instead of `alert()`).
+
+## 9. Firm-Wide Global Theme Sync (`v1.2+`)
+
+All `*.rohan.run.place` applications share **one** theme choice automatically:
+
+- **Cookie**: `rui_theme=light|dark; Domain=.rohan.run.place; Path=/; Max-Age=31536000; SameSite=Lax; Secure`
+- **Local fallback**: `localStorage['rui-theme']`
+- **CSS aliases**: `--firm-bg`, `--firm-surface`, `--firm-surface-subtle`, `--firm-surface-hover`, `--firm-border`, `--firm-text`, `--firm-text-muted`, `--firm-primary`, `--firm-code-bg` all map straight to `--rui-*`.
+- **Auto toggle**: `run-ui.js` automatically mounts a `.rui-theme-toggle` button inside `.rui-nav-actions` / `.nav-right` if the page doesn't provide its own `[data-rui-theme-toggle]`, and fires a `rui-theme-change` CustomEvent whenever toggled.
+- **CDN cache-bust**: reference `https://ui.rohan.run.place/run-ui.css?v=20261221_global` and `https://ui.rohan.run.place/run-ui.js?v=20261221_global`.
