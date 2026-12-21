@@ -1,0 +1,13 @@
+[Unit]
+Description=Keep internal ingress hostnames in /etc/hosts
+Documentation=https://github.com/itsr04nx/a1-brain
+After=cloud-init.service cloud-final.service network.target
+Wants=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/ensure-internal-hosts.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

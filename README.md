@@ -22,3 +22,6 @@
 
 ## Design Principle: Icon-First Actions
 Prefer horizontal borderless icon buttons (`.rui-icon-actions` + `.rui-icon-btn`) with `title` / `aria-label` tooltips instead of text-labeled buttons in table rows, toolbars, modal headers, and navbars.
+
+## Control-Plane Layout Standard (`AGENT_GUIDE.md` §6)
+Use `.rui-navbar.rui-navbar-brand` with a right-aligned LLDAP `.rui-user-badge` (avatar, First Last, live LDAP-derived role below), consistent firm service logos, hardware server cards, left `.rui-sidebar`, and a large centered inspection modal (`94vw` / `max-width: 1400px`, `88vh`) for detailed drilldowns (`db.rohan.run.place`, `ai.rohan.run.place`).

@@ -12,3 +12,4 @@
 
 ## Conventions
 - Prefer horizontal borderless SVG icon buttons (`.rui-icon-actions` + `.rui-icon-btn`) with `title`/`aria-label` tooltips instead of text-labeled buttons for row, card, and navbar actions.
+- **Control Plane Pattern (`AGENT_GUIDE.md` §6)**: Encourage full-width branded navbars with right-aligned LLDAP avatar/name/role badge (dynamic from LLDAP, never hardcoded), server cards, consistent service icons, and big centered `.rui-modal-lg` inspection modals (`db.rohan.run.place`, `ai.rohan.run.place`).

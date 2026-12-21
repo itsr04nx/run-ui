@@ -135,5 +135,69 @@
     el.appendChild(ctrls);
   }
 
-  global.RunUI = { toast, filterGrid, openModal, closeModal, initTabs, copy, paginate, renderPagination };
+
+  async function hydrateUserBadges() {
+    const badges = Array.from(document.querySelectorAll('[data-rui-user-badge], .rui-user-badge'));
+    if (!badges.length) return;
+    let info = null;
+    try {
+      const r = await fetch('https://auth.rohan.run.place/api/whoami', { credentials: 'include' });
+      if (r.ok) {
+        const d = await r.json();
+        if (d && d.badge) info = d.badge;
+      }
+    } catch (_) {}
+    if (!info) {
+      try {
+        const r2 = await fetch('/api/me');
+        if (r2.ok) {
+          const d2 = await r2.json();
+          if (d2 && (d2.user || d2.full_name)) info = d2;
+        }
+      } catch (_) {}
+    }
+    if (!info) return;
+
+    const fullName = info.full_name || info.user || '';
+    const roleText = info.role || (Array.isArray(info.groups) ? info.groups.slice(0, 3).join(' · ') : '');
+    const avatarUrl = info.avatar_url || 'https://auth.rohan.run.place/whoami/avatar';
+    const whoamiUrl = info.whoami_url || 'https://auth.rohan.run.place/whoami';
+
+    badges.forEach((el) => {
+      if (el.hasAttribute('data-rui-manual')) return;
+      if (el.tagName === 'A') {
+        el.href = whoamiUrl;
+      } else {
+        el.style.cursor = 'pointer';
+        el.onclick = () => { window.location.href = whoamiUrl; };
+      }
+      el.title = `${info.email || info.user || ''} — Click to open Identity & Security (WhoAmI)`;
+
+      let av = el.querySelector('img.rui-avatar-img, .rui-avatar');
+      if (av && av.tagName !== 'IMG') {
+        const img = document.createElement('img');
+        img.className = 'rui-avatar-img';
+        img.alt = fullName;
+        img.src = avatarUrl;
+        av.replaceWith(img);
+      } else if (av && av.tagName === 'IMG') {
+        if (!av.src || av.src.includes('local-admin') || av.src.includes('whoami/avatar')) av.src = avatarUrl;
+        av.alt = fullName;
+      }
+      const nm = el.querySelector('.rui-user-name');
+      const rl = el.querySelector('.rui-user-role');
+      if (nm && fullName) nm.textContent = fullName;
+      if (rl && roleText) rl.textContent = roleText;
+    });
+  }
+
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', hydrateUserBadges);
+    } else {
+      hydrateUserBadges();
+    }
+  }
+
+  global.RunUI = { toast, filterGrid, openModal, closeModal, initTabs, copy, paginate, renderPagination, hydrateUserBadges };
 })(window);

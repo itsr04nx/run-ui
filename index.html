@@ -30,13 +30,13 @@
       </div>
     </a>
     <div class="rui-nav-actions">
-      <div class="rui-user-badge">
-        <div class="rui-avatar">R</div>
+      <a class="rui-user-badge" href="https://auth.rohan.run.place/whoami" data-rui-user-badge title="View Identity (WhoAmI)">
+        <img class="rui-avatar-img" src="https://auth.rohan.run.place/whoami/avatar" alt="User" onerror="this.style.display='none'">
         <div>
-          <div class="rui-user-name">rohan</div>
-          <div class="rui-user-role">Firm Admin</div>
+          <div class="rui-user-name">User Profile</div>
+          <div class="rui-user-role">LDAP Identity</div>
         </div>
-      </div>
+      </a>
       <a class="rui-btn rui-btn-secondary rui-btn-sm" href="./AGENT_GUIDE.md">Agent Docs</a>
       <button class="rui-btn rui-btn-primary rui-btn-sm" onclick="RunUI.openModal('#demoModal')">Open Modal</button>
     </div>
@@ -54,6 +54,7 @@
       <a class="rui-nav-item" href="#apps">MyApps Grid</a>
       <a class="rui-nav-item" href="#tables">Tables &amp; Alerts</a>
       <a class="rui-nav-item" href="#auth">Auth Split Card</a>
+      <a class="rui-nav-item" href="#control-plane">Control Plane Pattern</a>
     </aside>
 
     <!-- Main Gallery -->
@@ -379,6 +380,56 @@
           </div>
         </div>
       </section>
+
+      <!-- Control Plane Standard Preview -->
+      <section id="control-plane" class="rui-card doc-section">
+        <div class="rui-card-header">
+          <div>
+            <h2 class="rui-card-title">Full-Width Control Plane Pattern (Recommended for Admin &amp; Infra Apps)</h2>
+            <p class="rui-card-subtitle">Reference layout used by <a href="https://db.rohan.run.place/" target="_blank">Firm DB Explorer</a> &amp; <a href="https://ai.rohan.run.place/" target="_blank">Firm AI Gateway</a>.</p>
+          </div>
+          <button class="rui-btn rui-btn-primary rui-btn-sm" onclick="RunUI.openModal('#demoModalLg')">Preview Big Inspection Modal</button>
+        </div>
+
+        <div class="rui-navbar rui-navbar-brand" style="position:static;border-radius:var(--rui-radius);padding:10px 18px;margin-bottom:14px;">
+          <div class="rui-brand">
+            <div class="rui-brand-logo" style="background:rgba(255,255,255,.18);font-size:.85rem;">DB</div>
+            <div>
+              <div class="rui-brand-title" style="font-size:.95rem;">Control Plane App</div>
+              <div class="rui-brand-sub"><span class="rui-dot rui-dot-success"></span> Live Multi-Node Status</div>
+            </div>
+          </div>
+          <div class="rui-nav-actions">
+            <span class="rui-badge" style="background:rgba(255,255,255,.16);color:#fff;">Service Icons</span>
+            <div class="rui-user-badge" style="background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25);">
+              <div class="rui-avatar" style="border-radius:9999px;">RP</div>
+              <div>
+                <div class="rui-user-name" style="color:#fff;">First Last (LLDAP)</div>
+                <div class="rui-user-role" style="color:rgba(255,255,255,.82);">Dynamic LDAP Role / Groups</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rui-grid-3" style="margin-bottom:12px;">
+          <div class="rui-card" style="padding:12px;margin:0;">
+            <div class="rui-user-name">1. LLDAP Profile &amp; Dynamic Role</div>
+            <p class="rui-text-muted" style="font-size:.78rem;margin:4px 0 0;">Place avatar + First Last + LDAP-derived role on the right of <code>.rui-navbar-brand</code>. Never hardcode titles.</p>
+          </div>
+          <div class="rui-card" style="padding:12px;margin:0;">
+            <div class="rui-user-name">2. Server Cards &amp; Consistent Icons</div>
+            <p class="rui-text-muted" style="font-size:.78rem;margin:4px 0 0;">Show architecture SVGs for cluster nodes and reuse canonical <code>/portal/icons/*</code> service logos without boxes.</p>
+          </div>
+          <div class="rui-card" style="padding:12px;margin:0;">
+            <div class="rui-user-name">3. Big Centered Inspection Modal</div>
+            <p class="rui-text-muted" style="font-size:.78rem;margin:4px 0 0;">Drill into files, schemas, logs, or consoles inside a <code>94vw</code> (max <code>1400px</code>, <code>88vh</code>) modal instead of pushing page height down.</p>
+          </div>
+        </div>
+
+        <div class="code-bar">
+          <code>&lt;div class="rui-modal-backdrop"&gt;&lt;div class="rui-modal" style="width:94vw;max-width:1400px;height:88vh;"&gt;...&lt;/div&gt;&lt;/div&gt;</code>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -393,6 +444,23 @@
       <div class="rui-modal-footer">
         <button class="rui-btn rui-btn-secondary" onclick="RunUI.closeModal('#demoModal')">Cancel</button>
         <button class="rui-btn rui-btn-primary" onclick="RunUI.closeModal('#demoModal');RunUI.toast('Confirmed')">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Big Control-Plane Inspection Modal Demo -->
+  <div class="rui-modal-backdrop" id="demoModalLg">
+    <div class="rui-modal" style="width:94vw;max-width:1280px;height:80vh;display:flex;flex-direction:column;padding:0;overflow:hidden;">
+      <div class="rui-modal-header" style="padding:14px 18px;margin:0;background:#f8fafc;border-bottom:1px solid var(--rui-border);">
+        <div>
+          <h3 class="rui-card-title">Full-Size Entity Inspection Modal (Control Plane Standard)</h3>
+          <p class="rui-card-subtitle">Responsive tabbed workspace for Files, Schema/Data Browser, Logs, and Interactive Command Console.</p>
+        </div>
+        <button class="rui-btn rui-btn-ghost rui-btn-sm" onclick="RunUI.closeModal('#demoModalLg')">✕</button>
+      </div>
+      <div style="padding:18px;overflow:auto;flex:1;">
+        <div class="rui-alert rui-alert-info">Use this large centered modal (<code>94vw</code> / <code>max-width: 1400px</code> / <code>88vh</code>) whenever inspecting databases, logs, models, or node diagnostics so the main catalog remains clean and scannable.</div>
       </div>
     </div>
   </div>

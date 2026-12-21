@@ -133,3 +133,26 @@ Use `.rui-auth-shell` -> `.rui-auth-card` -> `.rui-auth-hero` (left blue gradien
   Pair `.rui-search-box` with `.rui-select` dropdowns (e.g. provider/status) and `.rui-filter-group` pills (`.rui-filter-btn`). Reset `page = 1` whenever any filter changes.
 - **Clickable Cards with Detail Modal (`.rui-clickable-card` + `.rui-modal-backdrop`):**
   Render one `.rui-app-card.rui-clickable-card` per entity (with `.rui-app-icon` favicon/logo, concise metadata, and `.rui-badge` status pill). Clicking a card opens `.rui-modal-backdrop.open` containing `.rui-modal.rui-modal-lg` with full diagnostics and `.rui-icon-btn` / `.rui-btn` actions.
+
+## 6. Full-Width Control Plane Pattern (AI Gateway & DB Explorer Standard)
+
+For infrastructure consoles, multi-node explorers, and admin portals (reference implementations: **`https://db.rohan.run.place/`** and **`https://ai.rohan.run.place/`**), use this full-width responsive RunUI pattern:
+
+1. **Branded Navbar + Peer Service Switcher + Dynamic LLDAP User Badge (Right-Aligned):**
+   - Left: `.rui-brand` with crisp custom `/favicon.svg` + title + live status dot (`.rui-dot.rui-dot-success`).
+   - Right (`.rui-nav-actions`):
+     - Refresh / scan `.rui-icon-btn.rui-icon-btn-nav`.
+     - Consistent peer service icons (`AI Gateway`, `Paperclip`, `Scheduled Jobs`, `System Status`, `Portal`) rendered cleanly without borders/boxes (`.dbx-nav-svc`).
+     - Far-right **`.rui-user-badge`** populated dynamically from LLDAP (`/api/me` + `/api/avatar/<user_id>` — **never hardcode user names or roles**):
+       - Circular/rounded LLDAP JPEG avatar (with SVG initials fallback)
+       - **First Name + Last Name** (`.rui-user-name`)
+       - **Role** (`.rui-user-role`) in small muted text directly below the name, read live from LLDAP `role` user attribute (with `persona` / group fallback if unset).
+     - **Clickable Canonical Widget (`data-rui-user-badge`)**: Use `<a class="rui-user-badge" href="https://auth.rohan.run.place/whoami" data-rui-user-badge>` and load `https://ui.rohan.run.place/run-ui.js`. `RunUI.hydrateUserBadges()` automatically populates the user's LLDAP avatar, First+Last name, dynamic LDAP role, and WhoAmI link across every `*.rohan.run.place` service.
+2. **KPI Strip + Clickable Server / Node Cards:**
+   - Top 4-column `.dbx-kpis` metric row (`2-col` tablet, `1-col` mobile).
+   - Interactive hardware server cards using distinct architecture SVG icons (`server-arm.svg` for `aarch64`, `server-x86.svg` for `x86_64`), live online dot, Tailscale IP, RAM/disk telemetry, and click-to-filter integration.
+3. **Full-Width Shell (`.dbx-shell`: `.rui-sidebar` + Fluid Table):**
+   - Sticky left `.rui-sidebar` (`225px`, collapses cleanly on `< 1120px`) with Control Plane views, node filters, and consistent service links (`/icons/*`).
+   - Wide searchable, filterable, sortable, paginated `.rui-table-wrap` using canonical service logos (`32x32` with no border/box) and compact `.rui-icon-actions`.
+4. **Big Centered Inspection Modal (`.rui-modal-backdrop` -> `.dbx-modal-lg`):**
+   - **Never** dump large inspection panes below long tables. Clicking any row or `.rui-icon-btn` opens a large centered modal (`width: 94vw; max-width: 1400px; height: 88vh`, mobile `98vw` / `93vh`) with fixed tabbed header (`Files & Health`, `Schema & Data`, `Command Console`) and independently scrollable body/split panes (`Esc` + backdrop click to close).
