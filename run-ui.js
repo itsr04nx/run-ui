@@ -191,13 +191,65 @@
     });
   }
 
-  if (typeof document !== 'undefined') {
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', hydrateUserBadges);
-    } else {
-      hydrateUserBadges();
+
+  function getTheme() {
+    try {
+      const attr = document.documentElement.getAttribute('data-theme');
+      if (attr === 'dark' || attr === 'light') return attr;
+      const saved = localStorage.getItem('rui-theme');
+      if (saved === 'dark' || saved === 'light') return saved;
+      return (global.matchMedia && global.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    } catch (_) {
+      return 'light';
     }
   }
 
-  global.RunUI = { toast, filterGrid, openModal, closeModal, initTabs, copy, paginate, renderPagination, hydrateUserBadges };
+  function _syncThemeButtons(theme) {
+    const isDark = theme === 'dark';
+    document.querySelectorAll('[data-rui-theme-toggle]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      btn.setAttribute('title', isDark ? 'Switch to Light theme' : 'Switch to Matte Black (Space Dark) theme');
+      const icon = btn.querySelector('[data-rui-theme-icon]');
+      const lbl = btn.querySelector('[data-rui-theme-label]');
+      if (icon) {
+        icon.innerHTML = isDark
+          ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'
+          : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+      }
+      if (lbl) lbl.textContent = isDark ? 'Light' : 'Dark';
+    });
+  }
+
+  function setTheme(theme) {
+    const next = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('rui-theme', next); } catch (_) {}
+    _syncThemeButtons(next);
+    return next;
+  }
+
+  function toggleTheme() {
+    return setTheme(getTheme() === 'dark' ? 'light' : 'dark');
+  }
+
+  function initTheme() {
+    const t = setTheme(getTheme());
+    document.querySelectorAll('[data-rui-theme-toggle]').forEach((btn) => {
+      if (btn.__ruiThemeWired) return;
+      btn.__ruiThemeWired = true;
+      btn.addEventListener('click', toggleTheme);
+    });
+    return t;
+  }
+
+  if (typeof document !== 'undefined') {
+    const onReady = () => { initTheme(); hydrateUserBadges(); };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', onReady);
+    } else {
+      onReady();
+    }
+  }
+
+  global.RunUI = { toast, filterGrid, openModal, closeModal, initTabs, copy, paginate, renderPagination, hydrateUserBadges, getTheme, setTheme, toggleTheme, initTheme };
 })(window);

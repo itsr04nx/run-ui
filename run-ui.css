@@ -1014,3 +1014,165 @@ a.rui-user-badge:hover {
   padding: 0 !important;
   overflow: hidden;
 }
+
+
+/* ==========================================================================
+   Canonical Light Alias & Matte Black / Space Dark Theme (data-theme="dark")
+   ========================================================================== */
+html[data-theme="light"] {
+  color-scheme: light;
+  --rui-primary-border: #bfdbfe;
+  --rui-code-bg: #f1f5f9;
+  --rui-backdrop: rgba(15, 23, 42, 0.45);
+}
+
+:root {
+  --rui-primary-border: #bfdbfe;
+  --rui-code-bg: #f1f5f9;
+  --rui-backdrop: rgba(15, 23, 42, 0.45);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Matte Black / Space Dark Surfaces (NO navy/slate tint) */
+  --rui-bg: #050507;
+  --rui-surface: #0c0c10;
+  --rui-surface-subtle: #141419;
+  --rui-surface-hover: #1b1b22;
+  --rui-code-bg: #09090c;
+  --rui-backdrop: rgba(0, 0, 0, 0.78);
+
+  /* Brand & Accents (Crisp Electric Blue) */
+  --rui-primary: #3b82f6;
+  --rui-primary-hover: #60a5fa;
+  --rui-primary-soft: rgba(59, 130, 246, 0.14);
+  --rui-primary-border: rgba(96, 165, 250, 0.30);
+  --rui-primary-ring: rgba(59, 130, 246, 0.26);
+
+  /* Text */
+  --rui-text: #f4f4f6;
+  --rui-text-secondary: #c2c2cc;
+  --rui-text-muted: #8a8a98;
+  --rui-text-subtle: #5f5f6d;
+
+  /* Borders */
+  --rui-border: #22222c;
+  --rui-border-hover: #323240;
+
+  /* Semantic Status */
+  --rui-success: #4ade80;
+  --rui-success-bg: rgba(34, 197, 94, 0.12);
+  --rui-success-border: rgba(74, 222, 128, 0.28);
+
+  --rui-danger: #f87171;
+  --rui-danger-bg: rgba(239, 68, 68, 0.12);
+  --rui-danger-border: rgba(248, 113, 113, 0.30);
+
+  --rui-warning: #fbbf24;
+  --rui-warning-bg: rgba(245, 158, 11, 0.12);
+  --rui-warning-border: rgba(251, 191, 36, 0.28);
+
+  --rui-info: #38bdf8;
+  --rui-info-bg: rgba(14, 165, 233, 0.12);
+  --rui-info-border: rgba(56, 189, 248, 0.28);
+
+  /* Shadows */
+  --rui-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --rui-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.55);
+  --rui-shadow-md: 0 18px 40px -8px rgba(0, 0, 0, 0.85);
+  --rui-shadow-brand: 0 4px 14px rgba(59, 130, 246, 0.28);
+}
+
+/* Theme toggle button */
+.rui-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: var(--rui-radius);
+  border: 1px solid var(--rui-border);
+  background: var(--rui-surface);
+  color: var(--rui-text-secondary);
+  font-family: var(--rui-font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 120ms ease, background 120ms ease, color 120ms ease;
+}
+.rui-theme-toggle:hover {
+  border-color: var(--rui-border-hover);
+  background: var(--rui-surface-subtle);
+  color: var(--rui-text);
+}
+
+/* High-Density / Compact Control-Plane Utilities */
+.rui-container-wide {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 14px 20px 32px;
+}
+.rui-compact-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.rui-kpi-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: var(--rui-radius-pill);
+  border: 1px solid var(--rui-border);
+  background: var(--rui-surface);
+  font-size: 0.75rem;
+  color: var(--rui-text-secondary);
+  white-space: nowrap;
+}
+.rui-table-compact th {
+  padding: 8px 12px;
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  background: var(--rui-surface-subtle);
+  color: var(--rui-text-muted);
+}
+.rui-table-compact td {
+  padding: 6px 12px;
+  font-size: 0.8125rem;
+  border-bottom: 1px solid var(--rui-border);
+}
+.rui-table-compact tbody tr:hover td {
+  background: var(--rui-surface-hover);
+}
+/* Ensure dark-mode polish for inputs, tables, cards & modals */
+html[data-theme="dark"] .rui-modal,
+html[data-theme="dark"] .rui-card,
+html[data-theme="dark"] .rui-table-wrap {
+  background: var(--rui-surface);
+  border-color: var(--rui-border);
+}
+html[data-theme="dark"] .rui-input,
+html[data-theme="dark"] select.rui-input,
+html[data-theme="dark"] textarea.rui-input {
+  background: var(--rui-code-bg);
+  border-color: var(--rui-border);
+  color: var(--rui-text);
+}
+html[data-theme="dark"] .rui-btn-secondary {
+  background: var(--rui-surface-subtle);
+  border-color: var(--rui-border);
+  color: var(--rui-text);
+}
+html[data-theme="dark"] .rui-btn-secondary:hover {
+  background: var(--rui-surface-hover);
+  border-color: var(--rui-border-hover);
+}
+html[data-theme="dark"] .rui-skel {
+  background: linear-gradient(90deg, #141419 25%, #1e1e27 50%, #141419 75%);
+  background-size: 200% 100%;
+}

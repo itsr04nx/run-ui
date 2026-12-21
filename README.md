@@ -25,3 +25,6 @@ Prefer horizontal borderless icon buttons (`.rui-icon-actions` + `.rui-icon-btn`
 
 ## Control-Plane Layout Standard (`AGENT_GUIDE.md` §6)
 Use `.rui-navbar.rui-navbar-brand` with a right-aligned LLDAP `.rui-user-badge` (avatar, First Last, live LDAP-derived role below), consistent firm service logos, hardware server cards, left `.rui-sidebar`, and a large centered inspection modal (`94vw` / `max-width: 1400px`, `88vh`) for detailed drilldowns (`db.rohan.run.place`, `ai.rohan.run.place`).
+
+## Matte Black / Space Dark Theme (`v1.1+`)
+RunUI supports both crisp **Light** (`#f8fafc` / `#ffffff`) and canonical **Matte Black / Space Dark** (`#050507` / `#0c0c10` / `#141419`, no navy tint) via `html[data-theme="dark"]` and `RunUI.toggleTheme()`. Add a button with `data-rui-theme-toggle` to wire persistence (`localStorage['rui-theme']`). See [`AGENT_GUIDE.md` §7–§8](./AGENT_GUIDE.md) for the full token table and high-density console layout rules.

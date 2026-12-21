@@ -15,7 +15,7 @@ Always include **RunUI** in `<head>` and before `</body>`:
 
 ## 2. Hard Design Rules (Do Not Violate)
 
-1. **Light Enterprise Theme Only:** Background MUST be `#f8fafc` (`--rui-bg`), cards MUST be `#ffffff` (`--rui-surface`) with `1px solid #e2e8f0` (`--rui-border`). **Never** invent dark backgrounds (`#0b0f17`, `#141b27`, etc.) unless explicitly requested.
+1. **Dual Theme Standard — Light & Matte Black (Space Dark):** Light theme uses `#f8fafc` (`--rui-bg`) / `#ffffff` (`--rui-surface`) / `#e2e8f0` (`--rui-border`). When dark mode is supported or requested, **always use RunUI's canonical Matte Black / Space Dark palette** (`html[data-theme="dark"]`) — **never** navy/blue-slate darks (`#0b0f17`, `#0f172a`, `#141b27`).
 2. **Royal Blue Primary Accent:** Always use `#2563eb` (`--rui-primary`) and `#1d4ed8` (`--rui-primary-hover`).
 3. **Typography:** `Plus Jakarta Sans` / `Inter` (loaded automatically by `run-ui.css`).
 4. **Border Radius:** `6px`–`8px` (`--rui-radius` / `--rui-radius-lg`) for cards, inputs, buttons, and app tiles; `9999px` for status pills (`.rui-badge`).
@@ -156,3 +156,59 @@ For infrastructure consoles, multi-node explorers, and admin portals (reference 
    - Wide searchable, filterable, sortable, paginated `.rui-table-wrap` using canonical service logos (`32x32` with no border/box) and compact `.rui-icon-actions`.
 4. **Big Centered Inspection Modal (`.rui-modal-backdrop` -> `.dbx-modal-lg`):**
    - **Never** dump large inspection panes below long tables. Clicking any row or `.rui-icon-btn` opens a large centered modal (`width: 94vw; max-width: 1400px; height: 88vh`, mobile `98vw` / `93vh`) with fixed tabbed header (`Files & Health`, `Schema & Data`, `Command Console`) and independently scrollable body/split panes (`Esc` + backdrop click to close).
+
+## 7. Matte Black / Space Dark Theme Standard (`v1.1+`)
+
+Whenever a `*.rohan.run.place` app offers dark mode, inherit RunUI's **Matte Black / Space Dark** tokens directly via `html[data-theme="dark"]` (never hardcode navy/slate backgrounds like `#0b1120` or `#111827`):
+
+| Token | Light (`data-theme="light"`) | Matte Black / Space Dark (`data-theme="dark"`) |
+|---|---|---|
+| `--rui-bg` | `#f8fafc` | `#050507` |
+| `--rui-surface` | `#ffffff` | `#0c0c10` |
+| `--rui-surface-subtle` | `#f1f5f9` | `#141419` |
+| `--rui-surface-hover` | `#f1f5f9` | `#1b1b22` |
+| `--rui-code-bg` | `#f1f5f9` | `#09090c` |
+| `--rui-border` | `#e2e8f0` | `#22222c` |
+| `--rui-border-hover` | `#cbd5e1` | `#323240` |
+| `--rui-text` | `#0f172a` | `#f4f4f6` |
+| `--rui-text-secondary` | `#475569` | `#c2c2cc` |
+| `--rui-text-muted` | `#64748b` | `#8a8a98` |
+| `--rui-primary` | `#2563eb` | `#3b82f6` |
+| `--rui-success` | `#16a34a` | `#4ade80` |
+| `--rui-danger` | `#dc2626` | `#f87171` |
+
+### Zero-FOUC Bootstrap + Toggle Button
+
+Put this tiny script in `<head>` right after `run-ui.css`:
+
+```html
+<script>
+(function(){
+  try {
+    var s = localStorage.getItem('rui-theme');
+    var t = (s === 'dark' || s === 'light') ? s
+      : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+```
+
+Drop a theme button anywhere in the navbar — `run-ui.js` (`RunUI.initTheme()`) auto-wires click handling, icon/label sync, and `localStorage` persistence (`rui-theme`):
+
+```html
+<button type="button" class="rui-theme-toggle" data-rui-theme-toggle>
+  <svg data-rui-theme-icon width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"></svg>
+  <span data-rui-theme-label>Dark</span>
+</button>
+```
+
+## 8. High-Density Data Console Layout Standard
+
+For directory, registry, and ops dashboards (like `goto.rohan.run.place`, `db.rohan.run.place`, `jobs.rohan.run.place`), maximize above-the-fold data:
+
+- **Wide container (`.rui-container-wide`)**: `max-width: 1440px`, tight `14px 20px` padding.
+- **Single compact header strip (`.rui-compact-head`)**: keep page title, inline status pills (`.rui-kpi-inline`), and primary CTA on **one** row — avoid tall multi-card KPI banners above tables.
+- **Unified toolbar**: combine search (`/` shortcut), category filter pills, live count, and quick tools (e.g. DNS lookup) into a single compact row above the table.
+- **Compact rows (`.rui-table-compact`)**: `6px 12px` cell padding, monospace IDs/URLs truncated with `title` tooltips, single-line rows so **15–20+ records** are visible without scrolling.
+- **Icon-first row actions**: borderless SVG icon buttons with `title`/`aria-label` tooltips and inline state feedback (e.g., checkmark on copy, toast instead of `alert()`).

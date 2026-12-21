@@ -13,3 +13,5 @@
 ## Conventions
 - Prefer horizontal borderless SVG icon buttons (`.rui-icon-actions` + `.rui-icon-btn`) with `title`/`aria-label` tooltips instead of text-labeled buttons for row, card, and navbar actions.
 - **Control Plane Pattern (`AGENT_GUIDE.md` §6)**: Encourage full-width branded navbars with right-aligned LLDAP avatar/name/role badge (dynamic from LLDAP, never hardcoded), server cards, consistent service icons, and big centered `.rui-modal-lg` inspection modals (`db.rohan.run.place`, `ai.rohan.run.place`).
+- **Dark Theme Standard (`AGENT_GUIDE.md` §7)**: When dark mode is used, always use RunUI's canonical **Matte Black / Space Dark** (`#050507` bg, `#0c0c10` surface, `#141419` subtle, `#22222c` border) via `data-theme="dark"` and `RunUI.toggleTheme()` (`data-rui-theme-toggle`). Never use navy/slate dark backgrounds.
+- **High-Density Console Layout (`AGENT_GUIDE.md` §8)**: Use `.rui-container-wide`, `.rui-compact-head`, `.rui-kpi-inline`, and `.rui-table-compact` so 15–20+ rows fit above the fold.
