@@ -176,6 +176,7 @@
       let av = el.querySelector('img.rui-avatar-img, .rui-avatar');
       if (av && av.tagName !== 'IMG') {
         const img = document.createElement('img');
+        if (av.id) img.id = av.id;
         img.className = 'rui-avatar-img';
         img.alt = fullName;
         img.src = avatarUrl;
