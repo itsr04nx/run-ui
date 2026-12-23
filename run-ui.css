@@ -1310,3 +1310,10 @@ html[data-theme="dark"] input::placeholder,
 html[data-theme="dark"] textarea::placeholder {
   color: var(--rui-text-subtle);
 }
+
+html[data-theme="dark"] .rui-skel {
+  background: #141419 !important;
+}
+html[data-theme="dark"] .rui-skel::after {
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0) 100%) !important;
+}
