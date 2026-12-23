@@ -1317,3 +1317,81 @@ html[data-theme="dark"] .rui-skel {
 html[data-theme="dark"] .rui-skel::after {
   background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0) 100%) !important;
 }
+
+
+/* Universal Matte Black Component Safety Layer (v1.3 — 2026-12-23) */
+html[data-theme="dark"] hr,
+html[data-theme="dark"] .rui-divider {
+  border-color: var(--rui-border, #22222c) !important;
+  background-color: transparent !important;
+}
+html[data-theme="dark"] .rui-progress,
+html[data-theme="dark"] .rui-meter,
+html[data-theme="dark"] progress {
+  background-color: #1c1c26 !important;
+}
+html[data-theme="dark"] .rui-chip,
+html[data-theme="dark"] .rui-pill,
+html[data-theme="dark"] .rui-badge-neutral {
+  background-color: #141419 !important;
+  border-color: #262632 !important;
+  color: #d4d4dc !important;
+}
+html[data-theme="dark"] .rui-badge-primary,
+html[data-theme="dark"] .rui-badge-info {
+  background-color: rgba(59, 130, 246, 0.16) !important;
+  color: #93c5fd !important;
+  border-color: rgba(59, 130, 246, 0.3) !important;
+}
+html[data-theme="dark"] .rui-badge-success {
+  background-color: rgba(34, 197, 94, 0.15) !important;
+  color: #86efac !important;
+  border-color: rgba(34, 197, 94, 0.3) !important;
+}
+html[data-theme="dark"] .rui-badge-warning {
+  background-color: rgba(245, 158, 11, 0.16) !important;
+  color: #fcd34d !important;
+  border-color: rgba(245, 158, 11, 0.32) !important;
+}
+html[data-theme="dark"] .rui-badge-danger {
+  background-color: rgba(239, 68, 68, 0.16) !important;
+  color: #fca5a5 !important;
+  border-color: rgba(239, 68, 68, 0.32) !important;
+}
+html[data-theme="dark"] .rui-pagination {
+  color: var(--rui-text-secondary, #c2c2cc);
+  border-top-color: var(--rui-border, #22222c);
+}
+html[data-theme="dark"] .rui-select,
+html[data-theme="dark"] select.rui-select {
+  background-color: var(--rui-code-bg, #09090c) !important;
+  border-color: var(--rui-border, #22222c) !important;
+  color: var(--rui-text, #f4f4f6) !important;
+}
+html[data-theme="dark"] option {
+  background-color: #0c0c10;
+  color: #f4f4f6;
+}
+html[data-theme="dark"] .rui-search-box svg {
+  color: var(--rui-text-subtle, #71717a);
+}
+html[data-theme="dark"] .rui-theme-toggle {
+  background-color: var(--rui-surface-subtle, #141419);
+  border-color: var(--rui-border, #262632);
+  color: var(--rui-text, #f4f4f6);
+}
+html[data-theme="dark"] .rui-theme-toggle:hover {
+  background-color: var(--rui-surface-hover, #1f1f2a);
+  border-color: var(--rui-border-hover, #343444);
+  color: #ffffff;
+}
+html[data-theme="light"] .rui-navbar-brand .rui-theme-toggle {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+html[data-theme="light"] .rui-navbar-brand .rui-theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+}
