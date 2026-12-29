@@ -27,12 +27,17 @@
   /* Text */
   --rui-text: #0f172a;
   --rui-text-secondary: #475569;
-  --rui-text-muted: #64748b;
-  --rui-text-subtle: #94a3b8;
+  --rui-text-muted: #54657c;
+  --rui-text-subtle: #6b7c93;
+  --rui-placeholder: #5f7189;
 
-  /* Borders */
+  /* Borders & form controls (v1.2.1 contrast: inputs/controls stronger than card borders) */
   --rui-border: #e2e8f0;
-  --rui-border-hover: #cbd5e1;
+  --rui-border-hover: #b6c2d4;
+  --rui-input-bg: #ffffff;
+  --rui-input-border: #a8b8cc;
+  --rui-control-border: #8fa1b8;
+  --rui-switch-track: #b6c2d4;
 
   /* Semantic Status */
   --rui-success: #16a34a;
@@ -513,12 +518,23 @@ code, pre, .rui-mono { font-family: var(--rui-font-mono); }
   font-family: var(--rui-font-sans);
   font-size: 0.875rem;
   color: var(--rui-text);
-  background-color: var(--rui-surface);
-  border: 1px solid var(--rui-border);
+  background-color: var(--rui-input-bg);
+  border: 1px solid var(--rui-input-border);
   border-radius: var(--rui-radius);
   padding: 9px 12px;
   outline: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.rui-input:hover, .rui-select:hover, .rui-textarea:hover {
+  border-color: var(--rui-control-border);
+}
+
+/* Placeholder text: explicit token at >=4.5:1 vs input bg in both themes
+   (previously unset, so browsers rendered dim UA-default grey). */
+input::placeholder, textarea::placeholder {
+  color: var(--rui-placeholder);
+  opacity: 1;
 }
 
 .rui-input:focus, .rui-select:focus, .rui-textarea:focus {
@@ -718,12 +734,44 @@ code, pre, .rui-mono { font-family: var(--rui-font-mono); }
 }
 .rui-check-row input[type="checkbox"],
 .rui-check-row input[type="radio"] {
-  accent-color: var(--rui-primary);
-  width: 15px;
-  height: 15px;
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
   margin: 0;
   cursor: pointer;
+  flex-shrink: 0;
+  display: inline-grid;
+  place-content: center;
+  background-color: var(--rui-input-bg);
+  border: 1.5px solid var(--rui-control-border);
+  border-radius: 4px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
+.rui-check-row input[type="radio"] { border-radius: 50%; }
+.rui-check-row input[type="checkbox"]:checked,
+.rui-check-row input[type="radio"]:checked {
+  background-color: var(--rui-primary);
+  border-color: var(--rui-primary);
+}
+.rui-check-row input[type="checkbox"]:checked::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: #ffffff;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+.rui-check-row input[type="radio"]:checked {
+  background: radial-gradient(circle, #ffffff 0 3.5px, var(--rui-primary) 4px);
+}
+.rui-check-row input[type="checkbox"]:focus-visible,
+.rui-check-row input[type="radio"]:focus-visible {
+  outline: none;
+  border-color: var(--rui-primary);
+  box-shadow: 0 0 0 3px var(--rui-primary-ring);
+}
+.rui-check-row input[type="checkbox"]:disabled,
+.rui-check-row input[type="radio"]:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .rui-switch {
   position: relative;
@@ -737,7 +785,8 @@ code, pre, .rui-mono { font-family: var(--rui-font-mono); }
 .rui-switch-track {
   width: 34px;
   height: 19px;
-  background: #cbd5e1;
+  background: var(--rui-switch-track);
+  border: 1px solid var(--rui-control-border);
   border-radius: var(--rui-radius-pill);
   position: relative;
   transition: background-color 0.15s ease;
@@ -746,8 +795,8 @@ code, pre, .rui-mono { font-family: var(--rui-font-mono); }
 .rui-switch-track::after {
   content: "";
   position: absolute;
-  top: 2px;
-  left: 2px;
+  top: 1px;
+  left: 1px;
   width: 15px;
   height: 15px;
   border-radius: 50%;
@@ -755,7 +804,8 @@ code, pre, .rui-mono { font-family: var(--rui-font-mono); }
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
   transition: transform 0.15s ease;
 }
-.rui-switch input:checked + .rui-switch-track { background: var(--rui-primary); }
+.rui-switch input:checked + .rui-switch-track { background: var(--rui-primary); border-color: var(--rui-primary); }
+.rui-switch input:focus-visible + .rui-switch-track { box-shadow: 0 0 0 3px var(--rui-primary-ring); }
 .rui-switch input:checked + .rui-switch-track::after { transform: translateX(15px); }
 
 .rui-range {
@@ -1053,12 +1103,17 @@ html[data-theme="dark"] {
   /* Text */
   --rui-text: #f4f4f6;
   --rui-text-secondary: #c2c2cc;
-  --rui-text-muted: #8a8a98;
-  --rui-text-subtle: #5f5f6d;
+  --rui-text-muted: #9a9aa8;
+  --rui-text-subtle: #82828f;
+  --rui-placeholder: #9a9aa8;
 
-  /* Borders */
+  /* Borders & form controls (v1.2.1 contrast: input bg lifts off card surface) */
   --rui-border: #22222c;
-  --rui-border-hover: #323240;
+  --rui-border-hover: #3a3a4a;
+  --rui-input-bg: #141419;
+  --rui-input-border: #46465a;
+  --rui-control-border: #55556a;
+  --rui-switch-track: #3a3a4a;
 
   /* Semantic Status */
   --rui-success: #4ade80;
@@ -1157,10 +1212,12 @@ html[data-theme="dark"] .rui-table-wrap {
   border-color: var(--rui-border);
 }
 html[data-theme="dark"] .rui-input,
+html[data-theme="dark"] .rui-select,
+html[data-theme="dark"] .rui-textarea,
 html[data-theme="dark"] select.rui-input,
 html[data-theme="dark"] textarea.rui-input {
-  background: var(--rui-code-bg);
-  border-color: var(--rui-border);
+  background: var(--rui-input-bg);
+  border-color: var(--rui-input-border);
   color: var(--rui-text);
 }
 html[data-theme="dark"] .rui-btn-secondary {
@@ -1193,6 +1250,11 @@ html[data-theme="dark"] {
   --firm-text-secondary: var(--rui-text-secondary);
   --firm-text-muted: var(--rui-text-muted);
   --firm-text-subtle: var(--rui-text-subtle);
+  --firm-placeholder: var(--rui-placeholder);
+  --firm-input-bg: var(--rui-input-bg);
+  --firm-input-border: var(--rui-input-border);
+  --firm-control-border: var(--rui-control-border);
+  --firm-switch-track: var(--rui-switch-track);
   --firm-primary: var(--rui-primary);
   --firm-primary-hover: var(--rui-primary-hover);
   --firm-primary-soft: var(--rui-primary-soft);

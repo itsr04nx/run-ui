@@ -28,3 +28,5 @@ Use `.rui-navbar.rui-navbar-brand` with a right-aligned LLDAP `.rui-user-badge` 
 
 ## Matte Black / Space Dark Theme (`v1.1+`)
 RunUI supports both crisp **Light** (`#f8fafc` / `#ffffff`) and canonical **Matte Black / Space Dark** (`#050507` / `#0c0c10` / `#141419`, no navy tint) via `html[data-theme="dark"]` and `RunUI.toggleTheme()`. Add a button with `data-rui-theme-toggle` to wire persistence (`localStorage['rui-theme']`). See [`AGENT_GUIDE.md` §7–§8](./AGENT_GUIDE.md) for the full token table and high-density console layout rules.
+
+**v1.2.1 (contrast):** explicit `--rui-placeholder` (≥4.5:1 vs input bg in both themes), brighter `--rui-text-muted`/`--rui-text-subtle`, distinct `--rui-input-bg`/`--rui-input-border`, and stronger `--rui-control-border` outlines for unchecked checkbox/radio/switch.

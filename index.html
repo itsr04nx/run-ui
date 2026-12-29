@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="https://ui.rohan.run.place/brand/assets/ui/favicon-32.png">
   <link rel="icon" type="image/x-icon" href="https://ui.rohan.run.place/brand/assets/ui/favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="https://ui.rohan.run.place/brand/assets/ui/apple-touch-icon.png">
-  <link rel="stylesheet" href="./run-ui.css?v=20261221_global">
+  <link rel="stylesheet" href="./run-ui.css?v=20261229_v121">
   <script>(function(){try{var s=localStorage.getItem("rui-theme");var t=(s==="dark"||s==="light")?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   <style>
     .swatch { height: 42px; border-radius: var(--rui-radius); border: 1px solid var(--rui-border); margin-bottom: 6px; }
@@ -28,7 +28,7 @@
       <div class="rui-brand-logo" style="background:transparent!important;border:none!important;padding:0!important;box-shadow:none!important;width:34px;height:34px;"><img src="https://ui.rohan.run.place/brand/assets/ui/icon-128.png" width="34" height="34" alt="" style="display:block;width:34px;height:34px;object-fit:contain;" /></div>
       <div>
         <h1 class="rui-brand-title">RunUI Design System</h1>
-        <p class="rui-brand-sub"><span class="rui-dot rui-dot-success"></span> v1.2 · Global Light &amp; Matte Black · rohan.run.place</p>
+        <p class="rui-brand-sub"><span class="rui-dot rui-dot-success"></span> v1.2.1 · Global Light &amp; Matte Black · rohan.run.place</p>
       </div>
     </a>
     <div class="rui-nav-actions">
@@ -85,17 +85,20 @@
         <div class="rui-card-header">
           <div>
             <h2 class="rui-card-title">Color Palette &amp; Backgrounds</h2>
-            <p class="rui-card-subtitle">Inherited from Auth, 2FA Settings, and MyApps launcher.</p>
+            <p class="rui-card-subtitle">Live token values for the current theme — toggle Light / Matte Black to compare.</p>
           </div>
-          <span class="rui-badge rui-badge-primary">Light Theme</span>
+          <span class="rui-badge rui-badge-primary" id="paletteThemeBadge">Light Theme</span>
         </div>
         <div class="rui-grid-3">
-          <div><div class="swatch" style="background:#f8fafc"></div><div class="rui-user-name">Page BG</div><div class="rui-mono rui-text-muted" style="font-size:.75rem">#f8fafc · --rui-bg</div></div>
-          <div><div class="swatch" style="background:#ffffff"></div><div class="rui-user-name">Surface / Card</div><div class="rui-mono rui-text-muted" style="font-size:.75rem">#ffffff · --rui-surface</div></div>
-          <div><div class="swatch" style="background:#f1f5f9"></div><div class="rui-user-name">Subtle Surface</div><div class="rui-mono rui-text-muted" style="font-size:.75rem">#f1f5f9 · --rui-surface-subtle</div></div>
-          <div><div class="swatch" style="background:#2563eb"></div><div class="rui-user-name">Primary Royal Blue</div><div class="rui-mono rui-text-muted" style="font-size:.75rem">#2563eb · --rui-primary</div></div>
-          <div><div class="swatch" style="background:#16a34a"></div><div class="rui-user-name">Success</div><div class="rui-mono rui-text-muted" style="font-size:.75rem">#16a34a · --rui-success</div></div>
-          <div><div class="swatch" style="background:#dc2626"></div><div class="rui-user-name">Danger</div><div class="rui-mono rui-text-muted" style="font-size:.75rem">#dc2626 · --rui-danger</div></div>
+          <div><div class="swatch" data-swatch="--rui-bg"></div><div class="rui-user-name">Page BG</div><div class="rui-mono rui-text-muted" style="font-size:.75rem"><span data-swatch-value="--rui-bg"></span> · --rui-bg</div></div>
+          <div><div class="swatch" data-swatch="--rui-surface"></div><div class="rui-user-name">Surface / Card</div><div class="rui-mono rui-text-muted" style="font-size:.75rem"><span data-swatch-value="--rui-surface"></span> · --rui-surface</div></div>
+          <div><div class="swatch" data-swatch="--rui-surface-subtle"></div><div class="rui-user-name">Subtle Surface</div><div class="rui-mono rui-text-muted" style="font-size:.75rem"><span data-swatch-value="--rui-surface-subtle"></span> · --rui-surface-subtle</div></div>
+          <div><div class="swatch" data-swatch="--rui-primary"></div><div class="rui-user-name">Primary</div><div class="rui-mono rui-text-muted" style="font-size:.75rem"><span data-swatch-value="--rui-primary"></span> · --rui-primary</div></div>
+          <div><div class="swatch" data-swatch="--rui-success"></div><div class="rui-user-name">Success</div><div class="rui-mono rui-text-muted" style="font-size:.75rem"><span data-swatch-value="--rui-success"></span> · --rui-success</div></div>
+          <div><div class="swatch" data-swatch="--rui-danger"></div><div class="rui-user-name">Danger</div><div class="rui-mono rui-text-muted" style="font-size:.75rem"><span data-swatch-value="--rui-danger"></span> · --rui-danger</div></div>
+          <div><div class="swatch" data-swatch="--rui-text-muted"></div><div class="rui-user-name">Text Muted</div><div class="rui-mono rui-text-muted" style="font-size:.75rem"><span data-swatch-value="--rui-text-muted"></span> · --rui-text-muted</div></div>
+          <div><div class="swatch" data-swatch="--rui-placeholder"></div><div class="rui-user-name">Placeholder</div><div class="rui-mono rui-text-muted" style="font-size:.75rem"><span data-swatch-value="--rui-placeholder"></span> · --rui-placeholder</div></div>
+          <div><div class="swatch" data-swatch="--rui-input-border"></div><div class="rui-user-name">Input Border</div><div class="rui-mono rui-text-muted" style="font-size:.75rem"><span data-swatch-value="--rui-input-border"></span> · --rui-input-border</div></div>
         </div>
       </section>
 
@@ -476,6 +479,25 @@
       cardSelector: '.rui-app-card'
     });
     RunUI.initTabs('#demoTabs');
+  </script>
+  <script>
+    // Theme-aware palette: swatches + hex labels follow data-theme.
+    (function () {
+      function renderPalette() {
+        var cs = getComputedStyle(document.documentElement);
+        document.querySelectorAll('[data-swatch]').forEach(function (el) {
+          el.style.background = cs.getPropertyValue(el.getAttribute('data-swatch')).trim();
+        });
+        document.querySelectorAll('[data-swatch-value]').forEach(function (el) {
+          el.textContent = cs.getPropertyValue(el.getAttribute('data-swatch-value')).trim();
+        });
+        var badge = document.getElementById('paletteThemeBadge');
+        if (badge) badge.textContent =
+          document.documentElement.getAttribute('data-theme') === 'dark' ? 'Matte Black Theme' : 'Light Theme';
+      }
+      renderPalette();
+      window.addEventListener('rui-theme-change', renderPalette);
+    })();
   </script>
 </body>
 </html>

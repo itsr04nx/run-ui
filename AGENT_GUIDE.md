@@ -169,10 +169,15 @@ Whenever a `*.rohan.run.place` app offers dark mode, inherit RunUI's **Matte Bla
 | `--rui-surface-hover` | `#f1f5f9` | `#1b1b22` |
 | `--rui-code-bg` | `#f1f5f9` | `#09090c` |
 | `--rui-border` | `#e2e8f0` | `#22222c` |
-| `--rui-border-hover` | `#cbd5e1` | `#323240` |
+| `--rui-border-hover` | `#b6c2d4` | `#3a3a4a` |
 | `--rui-text` | `#0f172a` | `#f4f4f6` |
 | `--rui-text-secondary` | `#475569` | `#c2c2cc` |
-| `--rui-text-muted` | `#64748b` | `#8a8a98` |
+| `--rui-text-muted` | `#54657c` | `#9a9aa8` |
+| `--rui-text-subtle` | `#6b7c93` | `#82828f` |
+| `--rui-placeholder` | `#5f7189` | `#9a9aa8` |
+| `--rui-input-bg` | `#ffffff` | `#141419` |
+| `--rui-input-border` | `#a8b8cc` | `#46465a` |
+| `--rui-control-border` | `#8fa1b8` | `#55556a` |
 | `--rui-primary` | `#2563eb` | `#3b82f6` |
 | `--rui-success` | `#16a34a` | `#4ade80` |
 | `--rui-danger` | `#dc2626` | `#f87171` |
