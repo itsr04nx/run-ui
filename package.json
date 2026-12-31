@@ -1,6 +1,6 @@
 {
   "name": "@firm/run-ui",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "private": true,
   "type": "module",
   "description": "RunUI design system: tokens, theme helpers and React components. Root run-ui.css/run-ui.js remain the served CDN assets, unchanged.",
@@ -19,6 +19,7 @@
   },
   "files": [
     "dist",
+    "src",
     "run-ui.css",
     "run-ui.js",
     "tokens.json"
